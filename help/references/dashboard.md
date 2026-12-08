@@ -40,7 +40,7 @@ ht-degree: 4%
 |                 | [13. 疑難排解](#13-troubleshooting) | 每個錯誤訊息、其含義以及如何加以修正 |
 |                 | [14. 附錄](#14-appendix) | 限制、匯出檔案格式、單頁速查表 |
 
-&#x200B;# 快速入門
+# 快速入門
 
 ## &#x200B;1. 開始使用SQL：遙測的語言
 
@@ -71,7 +71,7 @@ SQL同時支援&#x200B;**事件查詢** （傳回個別要求列）和&#x200B;**
 
 SQL可以查詢四個資料系列。 完整清單位於[資料字典](#5-data-dictionary)中。
 
-| 家庭 | 實體 | 常見問題 |
+| 系列 | 實體 | 常見問題 |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | **追蹤(APM)** | `Transaction` （傳入要求）、`AppRequest` （要求+訊息消費者）、`Span` （每個範圍） | 輸送量、延遲、錯誤、Apdex、下游呼叫、AEM程式碼路徑 |
 | **已組織的主機和執行階段量度** | `CpuUtilization`、`MemoryUtilization`、`LoadAverage5m`、`DiskUtilization`、`NetworkReceiveRate`、`JvmHeapUsed`、`JvmThreadCount`、`DispatcherRequestRate`等 | 飽和度、容量、JVM健全狀態、Dispatcher負載 |
@@ -371,7 +371,7 @@ SQL故意很小。 這可讓查詢保持安全、快速且與租使用者隔離�
 
 #### 步驟1：開始之前
 
-- **在租使用者切換器中選取單一客戶**。 選取&#x200B;**所有帳戶**&#x200B;時，**建立儀表板**&#x200B;已停用。 SQL無法針對示範租使用者執行。
+- 在租使用者切換器中&#x200B;**Select單一客戶**。 選取&#x200B;**所有帳戶**&#x200B;時，**建立儀表板**&#x200B;已停用。 SQL無法針對示範租使用者執行。
 - **角色。** 擁有儀表板存取許可權的任何人都可以新增、編輯和儲存Widget。 建立或編輯&#x200B;**變數**，以及檢查Widget的查詢，僅限於&#x200B;**組織管理員**&#x200B;和&#x200B;**超級管理員**。
 
 #### 步驟2：建立控制面板
@@ -488,7 +488,7 @@ SQL故意很小。 這可讓查詢保持安全、快速且與租使用者隔離�
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **儲存** | 儲存名稱、標籤、Widget、版面配置和變數。 每個Widget查詢都會在伺服器端重新驗證；一個無效的Widget會導致整個儲存失敗。 |
 | **匯出** | 下載`<dashboard-name>.json` （標籤、Widget、變數）。 |
-| **匯入** | 將JSON匯出&#x200B;**載入開啟的儀表板**，取代其索引標籤和變數。 然後按一下[儲存]。**&#x200B;** 秘訣：先建立空白的控制面板，然後匯入其中。 |
+| **匯入** | 將JSON匯出&#x200B;**載入開啟的儀表板**，取代其索引標籤和變數。 然後按一下[儲存]。**** 秘訣：先建立空白的控制面板，然後匯入其中。 |
 | **CSV / PNG** | 從Widget標題下載每個Widget。 |
 
 >[!TIP]
@@ -505,7 +505,7 @@ SQL故意很小。 這可讓查詢保持安全、快速且與租使用者隔離�
 
 [↑回頂端](#top)
 
-&#x200B;# 參照
+# 參照
 
 ## &#x200B;4. SQL參考
 
@@ -782,7 +782,7 @@ SELECT count(*) FROM Transaction WHERE service = 'checkout' AND (status = 'Error
 <details>
 <summary><code>apdex(attribute, T)</code></summary>
 
-使用屬性單位中的臨界值`T` （3&rbrace;的毫秒），計算[Apdex](https://www.apdex.org/)從0 （受挫敗）到1 （滿意）的分數。`duration`
+使用屬性單位中的臨界值`T` （3}的毫秒），計算[Apdex](https://www.apdex.org/)從0 （受挫敗）到1 （滿意）的分數。`duration`
 
 | 貯體 | 條件 | 粗細 |
 | ---------- | ------------------------------------ | ------ |
@@ -1194,7 +1194,7 @@ SELECT count(*) AS jcrCalls FROM Span WHERE jcr.operation != '' FACET jcr.operat
 
 [↑回頂端](#top)
 
-&#x200B;# 教學課程
+# 教學課程
 
 ## &#x200B;6. 教學課程1：您的第一個查詢
 
@@ -1205,7 +1205,7 @@ SELECT count(*) AS jcrCalls FROM Span WHERE jcr.operation != '' FACET jcr.operat
 ### 開始之前
 
 - 您需要存取可觀察性深入分析，以及至少一個傳送追蹤或量度的客戶租使用者。
-- 在租使用者切換器中選取該&#x200B;**客戶**。 選取&#x200B;**所有帳戶**&#x200B;時，SQL未執行。
+- 租使用者切換器中&#x200B;**客戶**&#x200B;的Select。 選取&#x200B;**所有帳戶**&#x200B;時，SQL未執行。
 - 開啟&#x200B;**瀏覽**&#x200B;並切換至&#x200B;**SQL**&#x200B;索引標籤。 在每次查詢後使用&#x200B;**執行** (⌘/Ctrl + Enter)。
 
 ### 6.1具有`SELECT`、`FROM`和`LIMIT`的查詢事件
@@ -1660,7 +1660,7 @@ SELECT sum(duration) AS v FROM Transaction
 | 多個值`checkout`， `cart` | `'checkout', 'cart'` |
 | 數字`500` | `500` |
 | 包含`'`的值 | 已逸出為`''` |
-| 未選取任何專案 | Widget會等待並顯示&#x200B;_選取{{svc}}_&#x200B;的值 |
+| 未選取任何專案 | Widget會等待並顯示&#x200B;_Select的{{svc}}_&#x200B;值 |
 
 ```text
 WHERE service = {{svc}}            single select
@@ -1828,7 +1828,7 @@ SELECT percentile(duration, 95) AS p95 FROM Transaction FACET host ORDER BY p95 
 
 [↑回頂端](#top)
 
-&#x200B;# 範例
+# 範例
 
 ## &#x200B;10. 查詢逐步指南
 
@@ -2353,7 +2353,7 @@ SELECT latest(value) AS bytesUsed FROM MetricSum WHERE metric = 'jvm.memory.used
 
 ### 11.1 Golden Signals / SLO板
 
-**目標：**&#x200B;一個畫面會回答「平台目前是否正常？」  — 流量、錯誤、延遲、飽和度。
+**目標：**一個畫面會回答「平台目前是否正常？」  — 流量、錯誤、延遲、飽和度。
 **時間選擇器：**&#x200B;過去1小時（事件）或24小時（每日檢閱）。
 
 ```text
@@ -2679,7 +2679,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE s
 
 ### 11.5 AEM作者/發佈/Dispatcher展示板
 
-**目標：**&#x200B;依層級分組的AEM操作展示板，映象傳統New Relic AEM配置。
+**目標：**依層級分組的AEM操作展示板，映象傳統New Relic AEM配置。
 使用名為`PUBLISH`、`AUTHOR`、`DISPATCHER`的&#x200B;**區段標題**&#x200B;以及結尾包含`- PUBLISH` / `- AUTHOR`的Widget標題來取得色彩提示。
 
 ```text
@@ -2834,7 +2834,7 @@ SELECT percentOfTotal(duration) AS timeShare FROM Span WHERE sling.servlet != ''
 
 ### 11.6基礎架構容量板
 
-**目標：**&#x200B;跨主機的容量規劃和飽和度捕捉。
+**目標：**跨主機的容量規劃和飽和度捕捉。
 **時間選擇器：** 7天用於趨勢（統計可讓此速度更快），1小時用於事件。
 
 ```text
@@ -3385,7 +3385,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 
 [↑回頂端](#top)
 
-&#x200B;# 操作
+# 操作
 
 ## &#x200B;12. 效能
 
@@ -3446,7 +3446,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 | `Query 'x' must select exactly one metric…` | 子查詢有兩個彙總 | 每個子查詢一個彙總。 |
 | `Unknown query name 'x' - must be one of: …` | 公式參考缺少的名稱 | 完全符合名稱（區分大小寫）。 |
 | **儲存失敗** | Widget查詢在伺服器端無效（通常為`{{var}}`） | 開啟每個最近編輯的Widget並&#x200B;**執行**&#x200B;它；修正或移除無效的專案。 |
-| _選取{{x}}_&#x200B;的值 | 變數沒有選取範圍 | 在變數列中挑選一個值。 |
+| _Select{{x}}_&#x200B;的值 | 變數沒有選取範圍 | 在變數列中挑選一個值。 |
 | _過去……無活動_ | 視窗中沒有列 | 加寬視窗；使用探索查詢（[資料探索](#101-data-discovery)）驗證篩選器。 |
 | 線條破碎為點 | 貯體小於資料步調 | 使用`TIMESERIES AUTO` （≥2分鐘）或長條圖。 |
 | Facet顯示空字串群組 | 某些列遺失屬性 | 新增`WHERE attr != ''`。 |
